@@ -4,10 +4,21 @@ Senior Backend Developer / Tech Lead, 9+ years (PHP·Laravel·PostgreSQL) — bu
 
 ## What to look at
 
-- **[TextToVox](https://github.com/0mandrock1/TextToVox)** — text→3D-voxel generator; three-stage AI pipeline (plan, generate, refine) with automatic quality-gate retries.
-- **[telegram_weather_bot](https://github.com/0mandrock1/telegram_weather_bot)** — Telegram bot, LLM-generated outfit advice with a rule-based fallback when the API is down.
+Agent infrastructure — MCP servers, each built around a different hard part of the protocol:
+
+- **[mcp-artisan](https://github.com/0mandrock1/mcp-artisan)** — read-only MCP server over a Laravel codebase. An agent can answer "which routes are unauthenticated?" without gaining the ability to run a console command, edit a controller or read `.env`. The restrictions are structural, not conventional.
+- **[mcp-vpsobs](https://github.com/0mandrock1/mcp-vpsobs)** — read-only observability for a single Linux host. No command string, no write path anywhere in the code, a YAML allowlist that denies before a subprocess starts, and a redaction pass over every byte returned.
+- **[mcp-esp32](https://github.com/0mandrock1/mcp-esp32)** — ESP32 / MicroPython over MCP: progress notifications, mid-flash cancellation and structured failures, plus a fault-injecting simulator so all of it is testable without a board. 37 tests, no hardware required.
+
+Retrieval — the three pieces of a RAG stack I care most about getting right:
+
+- **[rag-eval](https://github.com/0mandrock1/rag-eval)** — offline evaluation harness for the retrieval stage. Metrics from a golden set with no model key required, and a `compare` command that fails the build when recall regresses.
+- **[rag-lab](https://github.com/0mandrock1/rag-lab)** — measured comparison of retrieval configurations on a Ukrainian corpus. Postgres ships no Ukrainian dictionary, so `to_tsvector('simple', ...)` treats every inflected form as an unrelated lexeme and recall drops silently.
+- **[rag-tenant](https://github.com/0mandrock1/rag-tenant)** — multi-tenant RAG service where isolation is enforced by Postgres row-level security. There is no `WHERE tenant_id = ...` in the application code, and a test asserts there never is.
+
+Older work:
+
 - **[schedule-tracker](https://github.com/0mandrock1/schedule-tracker)** — self-hosted task tracker using Google Calendar as the database; OAuth, systemd service, optimistic UI.
-- **[dj-sort](https://github.com/0mandrock1/dj-sort)** — CLI that sorts DJ libraries by BPM/genre via audio DSP + Discogs API, shipped as standalone binaries.
 - **[sonargale](https://github.com/0mandrock1/sonargale)** — generative audio/visual instrument (WebGL2 + WebAudio) with its own WebSocket relay and a CI shader-compile gate.
 - **[earForge](https://github.com/0mandrock1/earForge)** — ear-training PWA with spaced-repetition scheduling and a self-hosted leaderboard service.
 
